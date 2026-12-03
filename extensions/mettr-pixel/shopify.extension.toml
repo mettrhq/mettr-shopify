@@ -1,0 +1,29 @@
+# mettr's web pixel: the storefront's and checkout's standard events, sent
+# to the store's linked site with the site's public key. The app makes it
+# for the store (webPixelCreate) once the store is linked to a site.
+type = "web_pixel_extension"
+name = "mettr"
+runtime_context = "strict"
+
+# Analytics only, never marketing or the sale of data: where the store
+# asks visitors for consent, the pixel runs once they allow analytics.
+[customer_privacy]
+analytics = true
+marketing = false
+preferences = false
+sale_of_data = "disabled"
+
+[settings]
+type = "object"
+
+[settings.fields.key]
+name = "Public key"
+description = "The linked site's public key (pk_...), set by mettr"
+type = "single_line_text_field"
+validations = [{ name = "min", value = "4" }]
+
+[settings.fields.endpoint]
+name = "mettr's address"
+description = "Where events go, set by mettr"
+type = "single_line_text_field"
+validations = [{ name = "min", value = "8" }]

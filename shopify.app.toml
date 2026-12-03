@@ -1,0 +1,51 @@
+# mettr's Shopify app (https://mettr.app/integrations/shopify). Its backend
+# is mettr itself (the www app): the page in a store's admin is
+# https://mettr.app/shopify, its webhooks go to /shopify/webhooks. This
+# folder holds the app's configuration and its web pixel; `shopify app
+# deploy` sends both. client_id is the app's, from the Dev Dashboard.
+
+client_id = "REPLACE_WITH_CLIENT_ID"
+name = "mettr"
+handle = "mettr"
+application_url = "https://mettr.app/shopify"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = false
+
+[access_scopes]
+# Orders and refunds by webhook (amounts only, read as revenue), the web
+# pixel made by the app for the linked site. Shopify managed installation.
+scopes = "read_orders,write_pixels,read_customer_events"
+
+[auth]
+redirect_urls = ["https://mettr.app/shopify"]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["orders/paid"]
+uri = "https://mettr.app/shopify/webhooks"
+# Only what mettr reads: no name, address, email or phone of a customer.
+include_fields = ["id", "currency", "current_subtotal_price", "subtotal_price", "processed_at", "created_at"]
+
+[[webhooks.subscriptions]]
+topics = ["refunds/create"]
+uri = "https://mettr.app/shopify/webhooks"
+include_fields = ["id", "created_at", "refund_line_items", "transactions"]
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled", "app_subscriptions/update", "shop/update"]
+uri = "https://mettr.app/shopify/webhooks"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "https://mettr.app/shopify/webhooks"
+
+[network_access]
+# The web pixel sends to mettr; nothing else of the store calls out.
+allowed_sources = ["https://mettr.app"]
+
+[pos]
+embedded = false
