@@ -4,6 +4,7 @@
 type = "web_pixel_extension"
 name = "mettr"
 runtime_context = "strict"
+uid = "5aa31f0f-a288-9fa7-9d03-abd770248024ab51e009"
 
 # Analytics only, never marketing or the sale of data: where the store
 # asks visitors for consent, the pixel runs once they allow analytics.
