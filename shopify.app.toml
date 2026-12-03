@@ -4,7 +4,7 @@
 # folder holds the app's configuration and its web pixel; `shopify app
 # deploy` sends both. client_id is the app's, from the Dev Dashboard.
 
-client_id = "e1d5d2632c58d357491e867038309d01"
+client_id = "93764ac04aeb525cdc47515070ab287c"
 name = "mettr"
 handle = "mettr"
 application_url = "https://mettr.app/shopify"
